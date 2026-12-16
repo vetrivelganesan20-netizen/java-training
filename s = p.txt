@@ -1,0 +1,28 @@
+ifimport java.util.*;
+public class locker{
+    static void locker(int n){
+        int t=n;
+        int sum=0;
+        int prod=1;
+        while(t>0){
+            int dig=t%10;
+            sum+=dig;
+            prod*=dig;
+            t=t/10;
+        }
+        System.out.print(sum+" "+prod);
+        if(sum==prod){
+            System.out.println("Accepted");
+        }
+        else{
+            System.out.println("Rejected");
+        }
+    }
+    public static void main(String arg[]){
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        locker(n);
+            
+        
+    }
+}

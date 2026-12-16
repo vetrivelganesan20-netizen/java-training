@@ -1,0 +1,18 @@
+import java.util.*;
+public class locker{
+    static int locker(int r,int n){
+        if(n==0){
+            if(r!=0){
+                return r;
+            }
+        }
+        return  locker(r*10+(n%10),n/10);
+    }
+    public static void main(String arg[]){
+        Scanner sc=new Scanner(System.in);
+        int num=sc.nextInt();
+        int rev=0;
+        System.out.println(locker(rev,num));
+    }
+    
+}

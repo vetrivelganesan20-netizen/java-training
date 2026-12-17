@@ -1,0 +1,154 @@
+Task:rainwater trapping(brute force approach)
+
+import java.util.*;
+public class rt{
+    public static void main(String arg[]){
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int arr[]=new int[n];
+        for(int i=0;i<n;i++){
+             arr[i]=sc.nextInt();
+        }
+        int min=0;
+        for(int i=1;i<n-1;i++){
+            int lmax=arr[i];
+            int rmax=arr[i];
+            for(int j=i-1;j>=0;j--){
+                if(lmax<arr[j]){
+                    lmax=arr[j];
+            }
+        }
+        for(int j=i+1;j<n;j++){
+            if(arr[j]>rmax){
+                rmax=arr[j];
+            }
+        }
+            min+=Math.min(lmax,rmax)-arr[i];
+        }
+        System.out.println(min);
+    }
+}
+-----------------------------------------------------------------------------
+Task2:same problem using dp method
+
+import java.util.*;
+public class rt{
+    public static void main(String arg[]){
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int arr[]=new int[n];
+        for(int i=0;i<n;i++){
+             arr[i]=sc.nextInt();
+        }
+        int rmax[]=new int[n];
+        int lmax[]=new int[n];
+        lmax[0]=arr[0];
+        for(int i=1;i<n;i++){
+            lmax[i]=Math.max(lmax[i-1],arr[i]);
+        }
+        rmax[n-1]=arr[n-1];
+        for(int i=n-2;i>=0;i--){
+            rmax[i]=Math.max(rmax[i+1],arr[i]);
+        }
+        int res=0;
+        for(int i=0;i<n;i++){
+            System.out.println(lmax[i]+" "+rmax[i]);
+            res+=Math.min(lmax[i],rmax[i])-arr[i];
+        }
+        System.out.print(res);
+    }
+}
+------------------------------------------------------------
+Task3:same problem using two pointer approach
+
+import java.util.*;
+public class rt{
+    public static void main(String arg[]){
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int arr[]=new int[n];
+        for(int i=0;i<n;i++){
+             arr[i]=sc.nextInt();
+        }
+        int left=0,right=n-1;
+        int lmax=0,rmax=0;
+        int res=0;
+        while(left<right){
+            if(arr[left]<=arr[right]){
+                if(arr[left]>=lmax){
+                    lmax=arr[left];
+                }
+                else{
+                    res+=lmax-arr[left];
+                }
+                left++;
+            }else{
+                if(arr[right]>=rmax){
+                    rmax=arr[right];
+                }
+                else{
+                    res+=rmax-arr[right];
+                }
+                right--;
+            }
+        }
+            System.out.print(res);
+    }
+    
+}
+                  (OR)
+import java.util.*;
+public class rt{
+    public static void main(String arg[]){
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int arr[]=new int[n];
+        for(int i=0;i<n;i++){
+             arr[i]=sc.nextInt();
+        }
+        int l=0,r=n-1;
+        int max=0;
+        int res=0;
+        while(l<r){
+            if(arr[l]<=arr[r]){
+                max=Math.max(max,arr[l]);
+                res+=max-arr[l];
+                l++;
+            }
+            else{
+                max=Math.max(max,arr[r]);
+                res+=max-arr[r];
+                r--;
+            }
+        }
+            System.out.print(res);
+    }
+    
+}
+--------------------------------------------------------------------
+Task4:swaping in two pointers
+
+import java.util.*;
+public class rt{
+    public static void main(String arg[]){
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int arr[]=new int[n];
+        for(int i=0;i<n;i++){
+             arr[i]=sc.nextInt();
+        }
+        int res=0;
+        int i=0,j=0;
+        while(j<n){
+            if(arr[j]!=0){
+                res=arr[i];
+                arr[i]=arr[j];
+                arr[j]=res;
+                i++;
+            }
+            j++;
+        }
+        System.out.println(Arrays.toString(arr));
+    }
+}
+-------------------------------------------------------------

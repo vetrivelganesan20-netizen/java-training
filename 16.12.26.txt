@@ -18,14 +18,14 @@ Task2:The Mountain Climbing Challenge
 
 import java.util.Scanner;
 class MC{
-    static int dp[] = new int[100];
+    static int a[] = new int[100];
     static int count(int n) {
         if(n==0 || n==1)
             return 1;
-        if(dp[n]!=0)
-            return dp[n];
-        dp[n]=count(n-1)+count(n-2);
-        return dp[n];
+        if(a[n]!=0)
+            return a[n];
+        a[n]=count(n-1)+count(n-2);
+        return a[n];
     }
     public static void main(String[] args) {
         Scanner sc=new Scanner(System.in);

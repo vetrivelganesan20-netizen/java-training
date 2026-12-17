@@ -3,13 +3,13 @@ Task1:The Robot Communication System
 import java.util.*;
 class Robo {
     static void binary(int n) {
-        if(n > 1)
-            binary(n / 2);
-        System.out.print(n % 2);
+        if(n>1)
+            binary(n/2);
+        System.out.print(n%2);
     }
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int n = sc.nextInt();
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
         binary(n);
     }
 }
@@ -20,16 +20,16 @@ import java.util.Scanner;
 class MC{
     static int dp[] = new int[100];
     static int count(int n) {
-        if(n == 0 || n == 1)
+        if(n==0 || n==1)
             return 1;
-        if(dp[n] != 0)
+        if(dp[n]!=0)
             return dp[n];
-        dp[n] = count(n - 1) + count(n - 2);
+        dp[n]=count(n-1)+count(n-2);
         return dp[n];
     }
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int n = sc.nextInt();
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
         System.out.println(count(n));
     }
 }

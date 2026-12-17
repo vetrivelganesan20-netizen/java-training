@@ -16,7 +16,7 @@ class Robo {
 ------------------------------------------------------
 Task2:The Mountain Climbing Challenge
 
-import java.util.Scanner;
+import java.util.*;
 class MC{
     static int a[] = new int[100];
     static int count(int n) {

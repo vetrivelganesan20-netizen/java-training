@@ -1,0 +1,125 @@
+Task1:The Museum's Missing Artifact
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int arr[]=new int[n-1];
+        for(int i=0;i<n-1;i++){
+            arr[i]=sc.nextInt();
+        }
+        int sum=0;
+        for(int i=0;i<n-1;i++){
+            sum+=arr[i];
+        }
+        int t=n*(n+1)/2;
+        int res=t-sum;
+        System.out.println(res);
+    }
+}
+-------------------------------------------------------
+Task2:The Secret Voting Investigation
+
+import java.util.*;
+public class Main{
+    public static void main(String arg[]){
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int arr[]=new int[n];
+        for(int i=0;i<n;i++){
+            arr[i]=sc.nextInt();
+        }
+        int c=0;
+        int l=0;
+        for(int i=0;i<n;i++){
+            c=0;
+            for(int j=0;j<n;j++){
+                if(arr[i]==arr[j])
+                    c++;
+            }
+            if(c>n/2){
+                l=arr[i];
+            }
+        }
+        if(c>n/2){
+            System.out.print(l);
+        }
+        else{
+            System.out.println("No majority");
+        }
+    }
+}
+------------------------------------------------------------------
+Task3:The Rotating Exhibition Platform
+
+import java.util.*;
+public class Main{
+    public static void main(String arg[]){
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int k=sc.nextInt();
+        int arr[]=new int[n];
+        for(int i=0;i<n;i++){
+            arr[i]=sc.nextInt();
+        }
+        k=k%n;
+        for(int i=n-k;i<n;i++){
+            System.out.print(arr[i]+" ");
+        }
+        for(int i=0;i<n-k;i++){
+            System.out.print(arr[i]+" ");
+        }
+    }
+}
+--------------------------------------------------------------------Task4:The Warehouse Balancing Challenge
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int arr[]=new int[n];
+        for(int i=0;i<n;i++){
+            arr[i]=sc.nextInt();
+        }
+        int tot=0;
+        for(int i=0;i<n;i++){
+            tot+=arr[i];
+        }
+        int left=0;
+        for(int i=0;i<n;i++){
+            int right=tot-left-arr[i];
+            if(left==right){
+                System.out.println(i);
+                return;
+            }
+            left+=arr[i];
+        }
+        System.out.println(-1);
+    }
+}
+--------------------------------------------------------------------Task5:The Mountain Expedition Record
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int arr[]=new int[n];
+        for(int i=0;i<n;i++){
+            arr[i]=sc.nextInt();
+        }
+        int c=1;
+        int m=1;
+        for(int i=1;i<n;i++){
+            if(arr[i]>arr[i-1]){
+                c++;
+            }
+            else{
+                c=1;
+            }
+            m=Math.max(max,count);
+        }
+        System.out.println(m);
+    }
+}

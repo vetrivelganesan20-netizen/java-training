@@ -1,0 +1,199 @@
+add upper value and lower value in triangle using 2D array:
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int arr[][]=new int[n][n];
+        int ls=0,us=0;
+        for(int i=0;i<n;i++){
+            for(int j=0;j<n;j++){
+                arr[i][j]=sc.nextInt();
+                 if(i<j){
+                    us+=arr[i][j];
+                }
+                else if(i>j){
+                    ls+=arr[i][j];
+                }
+            }
+        }
+        System.out.println(ls);
+        System.out.println(us);
+    }
+}
+--------------------------------------------------------------------------
+TASK:The Museum's Rotating Display
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int m=sc.nextInt();
+        int arr[][]=new int[n][m];
+        for(int i=0;i<n;i++){
+            for(int j=0;j<m;j++){
+                arr[i][j]=sc.nextInt();
+            }
+        }
+            for(int j=0;j<m;j++){
+                for(int i=0;i<n;i++){
+                    System.out.print(arr[i][j]+" ");
+                }
+                  System.out.println();
+            }
+    }
+}
+----------------------------------------------------------------------------
+TASK:The Ocean Exploration Mission (Number of Islands)
+
+Concepts: 2D array traversal, DFS, BFS, recursion and connected components.
+
+import java.util.*;
+class Main {
+    public static void process(int arr[][],int i,int j,int n,int m){
+   if(i<0 || j<0 || i>=n || j>=m || arr[i][j]==0){
+       return;
+   }
+        arr[i][j]=0;
+        process(arr,i-1,j,n,m);
+        process(arr,i+1,j,n,m);
+        process(arr,i,j-1,n,m);
+        process(arr,i,j+1,n,m);
+    }
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int m=sc.nextInt();
+        int arr[][]=new int[n][m];
+        for(int i=0;i<n;i++){
+            for(int j=0;j<m;j++){
+            arr[i][j]=sc.nextInt();
+            }
+        }
+        int c=0;
+        for(int i=0;i<n;i++){
+            for(int j=0;j<m;j++){
+                if(arr[i][j]==1)
+                    c++;
+                process(arr,i,j,n,m);
+
+            }
+        }
+        System.out.println(c);
+    }
+}
+--------------------------------------------------------------------------------------
+TASK:Same method but check diagonal
+
+import java.util.*;
+class Main {
+    public static void process(int arr[][],int i,int j,int n,int m){
+   if(i<0 || j<0 || i>=n || j>=m || arr[i][j]==0){
+       return;
+   }
+        arr[i][j]=0;
+        process(arr,i-1,j,n,m);
+        process(arr,i+1,j,n,m);
+        process(arr,i,j-1,n,m);
+        process(arr,i,j+1,n,m);
+        process(arr,i-1,j-1,n,m);
+        process(arr,i+1,j+1,n,m);
+        process(arr,i-1,j-1,n,m);
+        process(arr,i+1,j+1,n,m);
+    }
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int m=sc.nextInt();
+        int arr[][]=new int[n][m];
+        for(int i=0;i<n;i++){
+            for(int j=0;j<m;j++){
+            arr[i][j]=sc.nextInt();
+            }
+        }
+        int c=0;
+        for(int i=0;i<n;i++){
+            for(int j=0;j<m;j++){
+                if(arr[i][j]==1)
+                    c++;
+                process(arr,i,j,n,m);
+
+            }
+        }
+        System.out.println(c);
+    }
+}
+----------------------------------------------------------------------------------------------
+TASK:container
+
+class Solution {
+    public int maxArea(int[] height) {
+         int n=height.length;
+         int left=0,right=n-1,max=0,res=0;
+         while(left<right){
+            res=right-left;
+            res*=Math.min(height[left],height[right]);
+            max=Math.max(max,res);
+            if(height[left]<height[right]){
+                left++;
+            }
+            else{
+                right--;
+            }
+         }
+         return max;
+    }
+}
+--------------------------------------------------------------------------------------
+TASK:Rotten orange
+
+class Solution {
+    public int orangesRotting(int[][] a) {
+        int n=a.length,m=a[0].length;
+        int min=0;
+        while(true){
+            boolean changed=false;
+            for(int i=0;i<n;i++){
+                for(int j=0;j<m;j++){
+                    if(a[i][j]==2){
+                        if(i>0 && a[i-1][j]==1){
+                            a[i-1][j]=3;
+                            changed=true;
+                        }
+                        if(i<n-1 && a[i+1][j]==1){
+                            a[i+1][j]=3;
+                            changed=true;
+                        }
+                        if(j>0 && a[i][j-1]==1){
+                            a[i][j-1]=3;
+                            changed=true;
+                        }
+                        if(j<m-1 && a[i][j+1]==1){
+                            a[i][j+1]=3;
+                            changed=true;
+                        }
+                    }
+                }
+            }
+            if(!changed)
+            break;
+            for(int i=0;i<n;i++){
+                for(int j=0;j<m;j++){
+                    if (a[i][j]==3) 
+                    a[i][j]=2;
+                }
+            }
+            min++;
+        }
+        for(int i=0;i<n;i++){
+            for(int j=0;j<m;j++){
+                if(a[i][j]==1)
+                 return -1;
+            }
+        }
+        return min;
+    }
+}
+--------------------------------------------------------------------------------------------------------------------------

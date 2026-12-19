@@ -4,8 +4,8 @@ class Main{
 public static void main(String[] args){
     Scanner sc=new Scanner(System.in);
     int n=sc.nextInt();
-    int[] a=new int[n];
-    int[] ans=new int[n];
+    int a[]=new int[n];
+    int ans[]=new int[n];
     for(int i=0;i<n;i++){
         a[i]=sc.nextInt();
     }
@@ -31,7 +31,7 @@ class Main {
     public static void main(String[] args) {
         Scanner sc=new Scanner(System.in);
         int n =sc.nextInt();
-        int[] height=new int[n];
+        int height[]=new int[n];
         for (int i=0;i<n;i++){
             height[i]=sc.nextInt();
         }
@@ -95,7 +95,7 @@ class Main{
     public static void main(String[] args){
     Scanner sc=new Scanner(System.in);
     int n=sc.nextInt();
-    int[][] a=new int[n][n];
+    int a[][]=new int[n][n];
     for(int i=0;i<n;i++){
         for(int j=0;j<n;j++){
             a[i][j]=sc.nextInt();
@@ -137,7 +137,7 @@ class Main{
         Scanner sc=new Scanner(System.in);
         int r=sc.nextInt();
         int c=sc.nextInt();
-        int[][] a=new int[r][c];
+        int a[][]=new int[r][c];
         for(int i=0;i<r;i++){
             for(int j=0;j<c;j++){
                 a[i][j]=sc.nextInt();

@@ -1,0 +1,378 @@
+Here are the changes for all 5 Java programs:
+
+- Removed private keyword.
+- Removed this keyword.
+- Used simple variable assignments.
+- Kept the same method overloading and constructor concepts.
+
+Problem 1: Travel Expense Management
+
+java
+
+
+import java.util.Scanner;
+class TravelExpense {
+    double calculateExpense(int distance) {
+        return distance * 12;
+    }
+    double calculateExpense(int distance, int days) {
+        return distance * 12 + days * 1500;
+    }
+    double calculateExpense(int distance, int days, int persons) {
+        return distance * 12 + days * 1500 + days * persons * 500;
+    }
+    double calculateDiscount(double amount) {
+        if (amount >= 10000)
+            return amount * 0.10;
+        return 0;
+    }
+    double calculateFinalAmount(double amount) {
+        return amount - calculateDiscount(amount);
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int t = sc.nextInt();
+        TravelExpense obj = new TravelExpense();
+        double amount = 0;
+        if (t == 1) {
+            amount = obj.calculateExpense(sc.nextInt());
+        } else if (t == 2) {
+            int distance = sc.nextInt();
+            int days = sc.nextInt();
+            amount = obj.calculateExpense(distance, days);
+        } else if (t == 3) {
+            int distance = sc.nextInt();
+            int days = sc.nextInt();
+            int persons = sc.nextInt();
+            amount = obj.calculateExpense(distance, days, persons);
+        }
+        double discount = obj.calculateDiscount(amount);
+        double finalAmount = obj.calculateFinalAmount(amount);
+        System.out.printf("%.2f%n", amount);
+        System.out.printf("%.2f%n", discount);
+        System.out.printf("%.2f%n", finalAmount);
+    }
+}
+
+
+Problem 2: Warehouse Stock Management
+
+java
+
+
+import java.util.Scanner;
+class Warehouse {
+    int capacity, currentStock;
+    int successfulDeliveries, rejectedDeliveries;
+    Warehouse(int c, int s) {
+        capacity = c;
+        currentStock = s;
+        successfulDeliveries = 0;
+        rejectedDeliveries = 0;
+    }
+    boolean addStock(int quantity) {
+        if (quantity <= getAvailableSpace()) {
+            currentStock += quantity;
+            successfulDeliveries++;
+            return true;
+        }
+        rejectedDeliveries++;
+        return false;
+    }
+    boolean addStock(int boxes, int productsPerBox) {
+        long total = (long) boxes * productsPerBox;
+        if (total <= getAvailableSpace()) {
+            currentStock += (int) total;
+            successfulDeliveries++;
+            return true;
+        }
+        rejectedDeliveries++;
+        return false;
+    }
+    boolean addStock(int[] quantities) {
+        long total = 0;
+        for (int q : quantities) {
+            total += q;
+        }
+        if (total <= getAvailableSpace()) {
+            currentStock += (int) total;
+            successfulDeliveries++;
+            return true;
+        }
+        rejectedDeliveries++;
+        return false;
+    }
+    int getAvailableSpace() {
+        return capacity - currentStock;
+    }
+    void displaySummary() {
+        System.out.println(currentStock);
+        System.out.println(getAvailableSpace());
+        System.out.println(successfulDeliveries + " " + rejectedDeliveries);
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int capacity = sc.nextInt();
+        int stock = sc.nextInt();
+        Warehouse w = new Warehouse(capacity, stock);
+        int n = sc.nextInt();
+        for (int i = 0; i < n; i++) {
+            int type = sc.nextInt();
+            boolean result = false;
+            if (type == 1) {
+                result = w.addStock(sc.nextInt());
+            } else if (type == 2) {
+                int boxes = sc.nextInt();
+                int products = sc.nextInt();
+                result = w.addStock(boxes, products);
+            } else if (type == 3) {
+                int k = sc.nextInt();
+                int[] quantities = new int[k];
+                for (int j = 0; j < k; j++) {
+                    quantities[j] = sc.nextInt();
+                }
+                result = w.addStock(quantities);
+            }
+            System.out.println(result ? "Accepted" : "Rejected");
+        }
+        w.displaySummary();
+    }
+}
+
+
+Problem 3: Recruitment Evaluation System
+
+java
+
+
+import java.util.Scanner;
+class Candidate {
+    String candidateName;
+    double finalScore;
+    Candidate(String name, double score) {
+        candidateName = name;
+        finalScore = score;
+    }
+}
+class RecruitmentEvaluator {
+    double evaluate(int technical) {
+        return technical;
+    }
+    double evaluate(int technical, int communication) {
+        return technical * 0.70 + communication * 0.30;
+    }
+    double evaluate(int technical, int communication, int practical) {
+        return technical * 0.50 + communication * 0.20 + practical * 0.30;
+    }
+    double evaluate(Candidate[] candidates) {
+        double total = 0;
+        for (Candidate c : candidates) {
+            total += c.finalScore;
+        }
+        return total / candidates.length;
+    }
+    String determineStatus(double score) {
+        if (score >= 85)
+            return "Excellent";
+        else if (score >= 70)
+            return "Selected";
+        else if (score >= 50)
+            return "Waiting List";
+        else
+            return "Rejected";
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int t = sc.nextInt();
+        RecruitmentEvaluator obj = new RecruitmentEvaluator();
+        double score = 0;
+        if (t == 1) {
+            score = obj.evaluate(sc.nextInt());
+        } else if (t == 2) {
+            int technical = sc.nextInt();
+            int communication = sc.nextInt();
+            score = obj.evaluate(technical, communication);
+        } else if (t == 3) {
+            int technical = sc.nextInt();
+            int communication = sc.nextInt();
+            int practical = sc.nextInt();
+            score = obj.evaluate(technical, communication, practical);
+        } else if (t == 4) {
+            int n = sc.nextInt();
+            Candidate[] candidates = new Candidate[n];
+            for (int i = 0; i < n; i++) {
+                String name = sc.next();
+                double marks = sc.nextDouble();
+                candidates[i] = new Candidate(name, marks);
+            }
+            score = obj.evaluate(candidates);
+        }
+        System.out.printf("%.2f%n", score);
+        System.out.println(obj.determineStatus(score));
+    }
+}
+
+
+Problem 4: Mobile Subscription System
+
+java
+
+
+import java.util.Scanner;
+class MobileSubscription {
+    String customerName;
+    int dataAllowance, callingAllowance;
+    MobileSubscription() {
+        customerName = "Guest";
+        dataAllowance = 20;
+        callingAllowance = 100;
+    }
+    MobileSubscription(String name) {
+        customerName = name;
+        dataAllowance = 20;
+        callingAllowance = 100;
+    }
+    MobileSubscription(String name, int data) {
+        customerName = name;
+        dataAllowance = data;
+        callingAllowance = 100;
+    }
+    MobileSubscription(String name, int data, int calls) {
+        customerName = name;
+        dataAllowance = data;
+        callingAllowance = calls;
+    }
+    double calculateSubscriptionCharge() {
+        return 99 + dataAllowance * 10 + callingAllowance * 0.50;
+    }
+    double calculateExtraCharge(int dataUsed, int minutesUsed) {
+        double extraData = Math.max(0, dataUsed - dataAllowance);
+        double extraMinutes = Math.max(0, minutesUsed - callingAllowance);
+        return extraData * 15 + extraMinutes;
+    }
+    double calculateFinalBill(int dataUsed, int minutesUsed) {
+        return calculateSubscriptionCharge() + calculateExtraCharge(dataUsed, minutesUsed);
+    }
+    void displaySubscription() {
+        System.out.println(customerName);
+        System.out.println(dataAllowance + " " + callingAllowance);
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int t = sc.nextInt();
+        MobileSubscription obj;
+        if (t == 1) {
+            obj = new MobileSubscription();
+        } else if (t == 2) {
+            String name = sc.next();
+            obj = new MobileSubscription(name);
+        } else if (t == 3) {
+            String name = sc.next();
+            int data = sc.nextInt();
+            obj = new MobileSubscription(name, data);
+        } else {
+            String name = sc.next();
+            int data = sc.nextInt();
+            int calls = sc.nextInt();
+            obj = new MobileSubscription(name, data, calls);
+        }
+        int dataUsed = sc.nextInt();
+        int minutesUsed = sc.nextInt();
+        obj.displaySubscription();
+        System.out.printf("%.2f%n", obj.calculateSubscriptionCharge());
+        System.out.printf("%.2f%n", obj.calculateExtraCharge(dataUsed, minutesUsed));
+        System.out.printf("%.2f%n", obj.calculateFinalBill(dataUsed, minutesUsed));
+    }
+}
+
+
+Problem 5: Computer Configuration System
+
+java
+
+
+import java.util.Scanner;
+class Computer {
+    String modelName;
+    int ram, storage, graphics;
+    Computer(String name) {
+        modelName = name;
+        ram = 8;
+        storage = 256;
+        graphics = 0;
+    }
+    Computer(String name, int r, int s) {
+        modelName = name;
+        ram = r;
+        storage = s;
+        graphics = 0;
+    }
+    Computer(String name, int r, int s, int g) {
+        modelName = name;
+        ram = r;
+        storage = s;
+        graphics = g;
+    }
+    Computer(Computer other, String newName) {
+        modelName = newName;
+        ram = other.ram;
+        storage = other.storage;
+        graphics = other.graphics;
+    }
+    void upgradeRAM(int additionalRAM) {
+        ram += additionalRAM;
+    }
+    void upgradeStorage(int additionalStorage) {
+        storage += additionalStorage;
+    }
+    void upgradeGraphics(int additionalGraphics) {
+        graphics += additionalGraphics;
+    }
+    long calculateCost() {
+        return 10000L + 500L * ram + 20L * storage + 2000L * graphics;
+    }
+    void displayConfiguration() {
+        System.out.println(modelName + " " + ram + " " + storage + " " + graphics + " " + calculateCost());
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int t = sc.nextInt();
+        Computer original;
+        if (t == 1) {
+            String name = sc.next();
+            original = new Computer(name);
+        } else if (t == 2) {
+            String name = sc.next();
+            int ram = sc.nextInt();
+            int storage = sc.nextInt();
+            original = new Computer(name, ram, storage);
+        } else {
+            String name = sc.next();
+            int ram = sc.nextInt();
+            int storage = sc.nextInt();
+            int graphics = sc.nextInt();
+            original = new Computer(name, ram, storage, graphics);
+        }
+        String newName = sc.next();
+        int additionalRAM = sc.nextInt();
+        int additionalStorage = sc.nextInt();
+        int additionalGraphics = sc.nextInt();
+        Computer upgraded = new Computer(original, newName);
+        upgraded.upgradeRAM(additionalRAM);
+        upgraded.upgradeStorage(additionalStorage);
+        upgraded.upgradeGraphics(additionalGraphics);
+        original.displayConfiguration();
+        upgraded.displayConfiguration();
+        System.out.println(upgraded.calculateCost() - original.calculateCost());
+    }
+}

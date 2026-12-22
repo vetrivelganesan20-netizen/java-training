@@ -89,7 +89,6 @@ int n=sc.nextInt();
 HashMap<Long,Integer> map=new HashMap<>();
 long sum=0;
 int max=0,start=-1,end=-1;
-map.put(0L,-1);
 for(int i=0;i<n;i++){
 int x=sc.nextInt();
 sum+=x;
@@ -97,10 +96,10 @@ if(map.containsKey(sum)){
 int len=i-map.get(sum);
 if(len>max){
 max=len;
-start=map.get(sum)+1;
+start=sum+1;
 end=i;
 }
-}else map.put(sum,i);
+}
 }
 System.out.println(max);
 System.out.println(start+" "+end);

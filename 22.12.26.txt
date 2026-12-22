@@ -1,0 +1,196 @@
+TASK:The Smart Electricity Billing System
+
+import java.util.*;
+class ebill{
+    int cId;
+    String cName;
+    int units;
+    void setDetails(int id, String name, int u){
+        cId=id;
+        cName=name;
+        units=u;
+    }
+    double calculateBill(){
+        double sum;
+        double fa=50;
+        if (units<=100){
+            sum=units*2+fa;
+        }else if(units<=200){
+            sum=(100*2)+((units-100)*3)+fa;
+        }else{
+            sum=(100*2)+(100*3)+((units-200)*5)+fa;
+        }
+        return sum;
+    }
+    void displayBill(){
+        System.out.println(cId+" "+cName);
+        System.out.println(calculateBill());
+    }
+    public static void main(String arg[]){
+        Scanner sc=new Scanner(System.in);
+        int id=sc.nextInt();
+        String name=sc.next();
+        int u=sc.nextInt();
+        ebill eb=new ebill();
+        eb.setDetails(id, name,u);
+        eb.displayBill();
+    }
+}
+-----------------------------------------------------------------------------------------------------]
+TASK2:constructor
+
+import java.util.*;
+class Sample
+{
+int no,u;
+String n;
+public Sample(int no1,String n1,int u1)
+{
+no=no1;
+n=n1;
+u=u1;
+}
+public double calculateBill()
+{
+double tot=0;
+if(u>200)
+{
+u=u-200;
+tot=tot+(u*5)+550;
+}
+else if(u<=200 && u>=101)
+{
+u=u-100;
+tot=tot+(u*3)+250;
+}
+else
+{
+tot=tot+(u*2)+50;
+}
+return tot;
+}
+public void displayBill()
+{
+System.out.println(no+" "+n);
+System.out.printf("%.2f",calculateBill());
+}
+public static void main(String arg[])
+{
+Scanner sc=new Scanner(System.in);
+int num=sc.nextInt();
+String name=sc.next();
+int unit=sc.nextInt();
+Sample s1=new Sample(num,name,unit);
+
+s1.displayBill();
+}}
+-----------------------------------------------------------------------------------------------------]
+TASK:static
+
+import java.util.*;
+
+
+class Sample
+{
+int no,u;
+String n;
+public Sample(int no1,String n1,int u1)
+{
+no=no1;
+n=n1;
+u=u1;
+}
+public double calculateBill()
+{
+double tot=0;
+if(u>200)
+{
+u=u-200;
+tot=tot+(u*5)+550;
+}
+else if(u<=200 && u>=101)
+{
+u=u-100;
+tot=tot+(u*3)+250;
+}
+else
+{
+tot=tot+(u*2)+50;
+}
+return tot;
+}
+
+public static void main(String arg[])
+{
+
+
+Sample1.displayBill();
+}}
+class Sample1
+    {
+        public static void displayBill()
+{
+    Scanner sc=new Scanner(System.in);
+int num=sc.nextInt();
+String name=sc.next();
+int unit=sc.nextInt();
+Sample s1=new Sample(num,name,unit);
+System.out.println(s1.no+" "+s1.n);
+System.out.printf("%.2f",s1.calculateBill());
+}
+    }
+-----------------------------------------------------------------------------------------------------]
+TASK:math
+
+import java.util.*;
+class manufacture{
+    double material(int m){
+        if(m==1)
+            return 5.0;
+        else if(m==2)
+            return 8.0;
+        else
+            return 12.0;
+    }
+    double calculateCost(int s,int m){
+        return s*s*material(m);
+    }
+    double calculateCost(int l,int b,int m){
+        return l*b*material(m);
+    }
+    double calculateCost(double r,int m){
+        return Math.PI*r*r*material(m);
+    }
+    public static void main(String arg[]){
+        Scanner sc=new Scanner(System.in);
+        manufacture mf=new manufacture();
+        int n=sc.nextInt();
+        double tot=0;
+        for(int i=0;i<n;i++){
+            int s1=sc.nextInt();
+            double c=0;
+            switch(s1){
+                case 1:
+                    int s=sc.nextInt();
+                    int m1=sc.nextInt();
+                    c=mf.calculateCost(s,m1);
+                    break;
+                case 2:
+                     int l=sc.nextInt();
+                     int b=sc.nextInt();
+                     int m2=sc.nextInt();
+                     c=mf.calculateCost(l,b,m2);
+                     break;
+                case 3:
+                    double r=sc.nextDouble();
+                    int m3=sc.nextInt();
+                    c=mf.calculateCost(r,m3);
+                    break;
+            }
+            tot+=c;
+            System.out.printf("%.2f\n",c);
+        }
+        System.out.printf("%.2f\n",tot);
+        
+    }
+}

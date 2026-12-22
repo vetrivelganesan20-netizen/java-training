@@ -64,10 +64,10 @@ Scanner sc=new Scanner(System.in);
 String s=sc.next(),r="",letters="";
 for(int i=0;i<s.length();i++){
 char ch=s.charAt(i);
-if(Character.isLetter(ch))letters+=ch;
+if(Character.ch)letters+=ch;
 else{
 int num=0;
-while(i<s.length()&&Character.isDigit(s.charAt(i))){
+while(i<s.length()&&Character(s.charAt(i))){
 num=num*10+(s.charAt(i)-'0');
 i++;
 }

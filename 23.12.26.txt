@@ -1,0 +1,334 @@
+1.constructor overloading:
+
+import java.util.*;
+public class Bank{
+    int bal;
+    public Bank()
+    {
+        bal=0;
+    }
+    public Bank(int b){
+        bal=b;
+    }
+    public void print(){
+        System.out.println("Balance:"+bal);
+    }
+    public static void main(String arg[]){
+        Scanner sc=new Scanner(System.in);
+        int ch=sc.nextInt();
+        if(ch==1){
+            Bank b1=new Bank();
+            b1.print();
+        }
+        if(ch==2){
+            int b=sc.nextInt();
+            Bank b2=new Bank(b);
+            b2.print();
+        }
+    }
+}
+------------------------------------------------------------------------------------------------------------------------------]
+TASK:courier booking system
+import java.util.*;
+public class CourierBooking{
+    int pid;
+    double we;
+    boolean ed;
+    double dv;
+    CourierBooking(int pid, double we){
+        this.pid=pid;
+        this.we=we;
+        this.ed=false;
+        this.dv=0.0;
+    }
+    CourierBooking(int pid, double we, boolean ed){
+        this.pid=pid;
+        this.we=we;
+        this.ed=ed;
+        this.dv=0.0;
+    }
+    CourierBooking(int pid, double we, boolean ed, double dv){
+        this.pid=pid;
+        this.we=we;
+        this.ed=ed;
+        this.dv=dv;
+    }
+    double calculateCharge() {
+        double tot=we*40;
+        if(ed==true){
+            tot+=100;
+        }
+        if(dv>0){
+            tot+=dv*(2/100);
+        }
+        return tot;
+    }
+    void displayBooking(){
+        System.out.println(pid);
+        System.out.printf("%.2f\n",calculateCharge());
+    }
+    public static void main(String arg[]){
+        Scanner sc=new Scanner(System.in);
+        int t=sc.nextInt();
+        CourierBooking cb=null;
+        switch(t){
+            case 1:{
+                int p=sc.nextInt();
+                double w=sc.nextDouble();
+                cb=new CourierBooking(p,w);
+                cb.displayBooking();
+                break;
+            }
+            case 2:{
+                int p=sc.nextInt();
+                double w=sc.nextDouble();
+                boolean e=sc.nextBoolean();
+                cb=new CourierBooking(p,w,e);
+                cb.displayBooking();
+                break;
+            }
+            case 3:{
+                int p=sc.nextInt();
+                double w=sc.nextDouble();
+                boolean e=sc.nextBoolean();
+                double d=sc.nextDouble();
+                cb=new CourierBooking(p,w,e,d);
+                cb.displayBooking();
+                break;
+            }
+        }
+    }
+}
+2.import java.util.*;
+class Bank
+{
+int id=0,exp=0;
+double wei=0,val=0;
+Bank(int id,double wei)
+{
+this.id=id;
+this.wei=wei;
+}
+Bank(int id,double wei,int exp)
+{
+this.id=id;
+this.wei=wei;
+this.exp=exp;
+}
+Bank(int id,double wei,int exp,double val)
+{
+this.id=id;
+this.wei=wei;
+this.exp=exp;
+this.val=val;
+}
+public double calculate()
+{
+double res=0;
+res=wei*40;
+if(exp==1)
+res=res+100;
+if(val!=0)
+res=res+((val*2)/100);
+return res;
+}
+public void print()
+{
+System.out.print(id+" ");
+System.out.printf("%.2f\n",calculate());
+}
+public static void main(String arg[])
+{
+Scanner sc=new Scanner(System.in);
+int ch=sc.nextInt();
+switch(ch)
+{
+case 1:
+int id1=sc.nextInt();
+double w1=sc.nextDouble();
+Bank b1=new Bank(id1,w1);
+b1.print();
+break;
+case 2:
+int id2=sc.nextInt();
+double w2=sc.nextDouble();
+int exp2=sc.nextInt();
+Bank b2=new Bank(id2,w2,exp2);
+b2.print();
+break;
+case 3:
+int id3=sc.nextInt();
+double w3=sc.nextDouble();
+int exp3=sc.nextInt();
+double val=sc.nextDouble();
+Bank b3=new Bank(id3,w3,exp3,val);
+b3.print();
+break;
+}
+}
+}
+------------------------------------------------------------------------------------------------------------------------------]
+SINGLE INHERITANCE:
+
+import java.util.*;
+ public class Main{
+        public static void main(String arg[]){
+            rect r=new rect();
+            r.get(14);
+            r.print();
+            r.getrect(10,20);
+            r.display();
+    }
+}
+public class circle{
+    int rad=0;
+    public void get(int r){
+        rad=r;
+    }
+    public void print(){
+        System.out.println(3.14*rad*rad);
+    }
+}
+     class rect extends circle{
+        int len,br;
+        public void getrect(int l,int b){
+            len=l;
+            br=b;
+        }
+        public void display(){
+            System.out.println(len*br);
+        }
+    }
+                  (OR)
+Using super keyword:
+import java.util.*;
+ public class Main{
+        public static void main(String arg[]){
+            rect r=new rect(14,10,20);
+            r.print();
+            r.display();
+    }
+}
+public class circle{
+    int rad=0;
+    public  circle(int r){
+        rad=r;
+    }
+    public void print(){
+        System.out.println(3.14*rad*rad);
+    }
+}
+     class rect extends circle{
+        int len,br;
+        public rect(int r,int l,int b){
+            super(r);
+            len=l;
+            br=b;
+        }
+        public void display(){
+            System.out.println(len*br);
+        }
+    }
+   
+------------------------------------------------------------------------------------------------------------------------------]
+
+import java.util.*;
+class Main
+{
+public static void main(String arg[])
+{
+Rect r1=new Rect(14,10,20);
+r1.print();
+}
+}
+public final class Circle
+{
+int rad=0;
+public Circle(int r)
+{
+rad=r;
+}
+public void print()
+{
+System.out.println(3.14*rad*rad);
+}
+}
+public class Rect extends Circle
+{
+int len,br;
+public Rect(int r,int l,int b)
+{
+super(r);
+len=l;
+br=b;
+}
+public void print()
+{
+super.print();
+System.out.println(len*br);
+}
+}
+OUTPUT:
+ERROR!
+Main.java:22: error: cannot inherit from final Circle
+public class Rect extends Circle
+                          ^
+1 error
+error: compilation failed
+
+=== Code Exited With Errors ===
+------------------------------------------------------------------------------------------------------------------------------]
+TASK:The Employee Transportation Allowance System
+
+import java.util.*;
+ public class Main{
+        public static void main(String arg[]){
+            Scanner sc=new Scanner(System.in);
+            int id=sc.nextInt();
+            String n=sc.next();
+            double s=sc.nextDouble();
+            int d=sc.nextInt();
+            transemp emp=new transemp(id,n,s,d);
+            emp.displaySalaryDetails();
+    }
+}
+public class Employee{
+    int eid;
+    String ename;
+    double bs;
+    public Employee(int id, String n, double s){
+        eid=id;
+        ename=n;
+        bs=s;
+    }
+    public void displayEmployee(){
+            System.out.println(eid+" "+ename);
+        }
+    }
+    class transemp extends Employee{
+        int dis;
+        public transemp(int id,String n,double s,int dis){
+            super(id,n,s);
+            this.dis=dis;
+        }
+        double calculateAllowance(){
+            if(dis<=10){
+                return (bs*5)/100;
+            }
+            else if(dis<=30){
+                return (bs*10)/100;
+            }else{
+                return (bs*15)/100;
+            }
+        }
+        double calculateFinalSalary(){
+            return bs+calculateAllowance();
+        }
+        void displaySalaryDetails(){
+            displayEmployee();
+            System.out.printf("%.2f\n",calculateAllowance());
+            System.out.printf("%.2f\n",calculateFinalSalary());
+        }
+    }
+------------------------------------------------------------------------------------------------------------------------------]
+
